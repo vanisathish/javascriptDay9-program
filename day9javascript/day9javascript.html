@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Task 1:.Change the text of a button when clicked</h1>
+    <button id="btn">Click Me</button>
+    <script>
+        document.getElementById("btn").addEventListener("click",function(){
+            alert("Button Clicked");
+        });
+    </script><hr>
+    <h1>Task 2:Show an alert when the mouse enters a specific area.</h1>
+   <div id="area">Hover on this Area</div>
+    <script>
+       document.getElementById("area").addEventListener("mouseenter", function () {
+    alert("Mouse entered the area!");
+});
+    </script><hr>
+    <h1>Task 3:Detect when the user presses the "Enter" key. </h1>
+    <input id="myInput" type="text" placeholder="Type something and press Enter">
+    <script>
+        document.getElementById("myInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        alert("You pressed Enter inside the input!");
+    }
+});
+    </script><hr>
+    <h1>task 4:Change the background color of a page when a button is clicked. </h1>
+    <button onclick="changeColor()">Change Background</button>
+    <script>
+        function changeColor() {
+    document.body.style.backgroundColor = "lightgreen";
+}
+    </script><hr>
+    <h1>Task 5:Toggle a password field between text and password.</h1>
+    <input type="password" id="password" placeholder="Enter password">
+<button onclick="togglePassword()">Show</button>
+<script>
+    function togglePassword() {
+    const pass = document.getElementById("password");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+    } else {
+        pass.type = "password";
+    }
+}
+</script><hr>
+<h1>Task 6:Display the coordinates of the mouse pointer when moved. </h1>
+<div id="box">Move mouse here</div>
+<p id="show"></p>
+<script>
+    document.getElementById("box").addEventListener("mousemove", function(e) {
+    document.getElementById("show").textContent = 
+        "X: " + e.offsetX + " | Y: " + e.offsetY;
+});
+
+</script><hr>
+<h1>Task 7:.Prevent the default behavior of a form submissio</h1>
+<form id="myForm">
+    <input type="text" placeholder="Type something">
+    <button type="submit">Submit</button>
+</form>
+<script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault();  
+    alert("Form submission prevented!");
+});
+</script><hr>
+<h1>Task 8:Count the number of times a button is clicked. </h1>
+<button id="btn">Click Me</button>
+<p id="count">Clicked: 0 times</p>
+<script>
+    let counter = 0;
+document.getElementById("btn").addEventListener("click", function () {
+    counter++;
+    document.getElementById("count").textContent = "Clicked: " + counter + " times";
+});
+</script><hr>
+<h1>Task 9:Create a button that disappears when clicked. </h1>
+<button id="hideBtn">Click to Hide Me</button>
+<script>
+    document.getElementById("hideBtn").addEventListener("click", function () {
+    this.style.display = "none";   // hides the button
+});
+</script><hr>
+<h1>Task 10:.Toggle an element's visibility when another element is clicked. </h1>
+<button id="toggleBtn">Show / Hide Box</button>
+
+<div id="box" style="display:none;">
+    This is the box!
+</div>
+<script>
+    document.getElementById("toggleBtn").onclick = function () {
+    const box = document.getElementById("box");
+
+    if (box.style.display === "none") {
+        box.style.display = "block"; 
+    } else {
+        box.style.display = "none";   
+    }
+};
+</script><hr>
+<h1>Task 11.Play a sound when a button is clicked. </h1>
+<button onclick="playSound()">Play Sound</button>
+<audio id="clickSound" src="sound.mp3"></audio>
+<script>
+    function playSound() {
+    document.getElementById("clickSound").play();
+}
+</script><hr>
+<h1>Task 12:Display a loading animation when the page is loading.  </h1>
+<div id="loader"></div>
+<div id="content" style="display:none;">
+    <h1>Welcome!</h1>
+</div>
+<script>
+    window.addEventListener("load", function () {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("content").style.display = "block";
+});
+</script><hr>
+<h1>Task 13:Change an image when a button is clicked.</h1>
+<img id="myImage" src="flower.jpeg" width="200">
+<br><br>
+<button onclick="changeImage()">Change Image</button>
+<script>
+ function changeImage() {
+    document.getElementById("myImage").src = "flowers1.jpeg";
+}
+</script><hr>
+<h1>Task 14:Handle double-click on a button to change background color.</h1>
+<button id="dblBtn">Double-Click Me</button>
+<script>
+    document.getElementById("dblBtn").addEventListener("dblclick", function() {
+    document.body.style.backgroundColor = "lightblue";
+});
+
+</script><hr>
+<h1>Task 15:Detect when the user presses the Enter key in an input field.</h1>
+<input id="myInput" type="text" placeholder="Type something and press Enter">
+<p id="msg"></p>
+<script>
+    document.getElementById("myInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        document.getElementById("msg").textContent = "Enter key was pressed!";
+    }
+});
+</script><hr>
+<h1>Task 16:Display a message when the mouse enters and leaves a box.</h1>
+<div id="box">Hover here</div>
+<p id="msg"></p>
+<script>
+    const box = document.getElementById("box");
+const msg = document.getElementById("msg");
+
+box.addEventListener("mouseenter", function () {
+    msg.textContent = "Mouse entered the box!";
+});
+
+box.addEventListener("mouseleave", function () {
+    msg.textContent = "Mouse left the box!";
+});
+</script><hr>
+<h1>Task 17:Create a keylogger that prints every key pressed on the keyboard.</h1>
+<p>Press any key:</p>
+<div id="output"></div>
+<script>
+    let list = "";
+
+document.addEventListener("keydown", function(event) {
+    list += event.key + " ";
+    document.getElementById("output").textContent = list;
+});
+</script><hr>
+<h1>Task 18:Show an alert when the user right-clicks anywhere on the page.</h1>
+<div id="box">Right-click inside this box</div>
+<script>
+    document.getElementById("box").addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+    alert("Right-click detected inside the box!");
+});
+</script><hr>
+<h1>Task 19:</h1>
+<form id="myForm">
+    <input type="text" placeholder="Enter something">
+    <button type="submit">Submit</button>
+</form>
+<p id="msg"></p>
+<script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault();   // stops the form from submitting
+    document.getElementById("msg").textContent = "Form submission disabled!";
+});
+</script><hr>
+<h1>Task 20:Create a form that validates input only when a field loses focus (blur).
+</h1>
+<form id="myForm">
+    <label>Enter your name:</label><br>
+    <input type="text" id="nameInput"><br>
+    <span id="errorMsg" class="error"></span>
+  </form>
+
+  <script>
+    const nameInput = document.getElementById("nameInput");
+    const errorMsg = document.getElementById("errorMsg");
+    nameInput.addEventListener("blur", function() {
+      if (nameInput.value.trim() === "") {
+        errorMsg.textContent = "Name cannot be empty!";
+      } else {
+        errorMsg.textContent = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
